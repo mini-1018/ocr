@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 // FastAPI 백엔드 주소. .env.local 에서 덮어쓸 수 있다.
-// 컨테이너는 8000 을 리슨하고 호스트에는 10183 으로 노출된다.
+// 컨테이너는 8000 을 리슨하고 로컬에서는 호스트 10183 으로 노출된다.
 const API_ORIGIN = process.env.API_ORIGIN ?? "http://127.0.0.1:10183";
 
 const nextConfig = {
@@ -10,6 +10,12 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/api/v1/:path*", destination: `${API_ORIGIN}/api/v1/:path*` },
+      { source: "/members/:path*", destination: `${API_ORIGIN}/members/:path*` },
+      { source: "/chats", destination: `${API_ORIGIN}/chats` },
+      { source: "/chats/:path*", destination: `${API_ORIGIN}/chats/:path*` },
+      { source: "/schema", destination: `${API_ORIGIN}/schema` },
+      { source: "/service-requests", destination: `${API_ORIGIN}/service-requests` },
+      { source: "/service-requests/:path*", destination: `${API_ORIGIN}/service-requests/:path*` },
       { source: "/health", destination: `${API_ORIGIN}/health` },
       { source: "/health/:path*", destination: `${API_ORIGIN}/health/:path*` },
     ];

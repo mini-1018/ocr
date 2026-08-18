@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Tailwind v4는 git 저장소 경계로 프로젝트 루트를 추론해 클래스를 스캔한다.
-   이 프로젝트가 git 저장소 밖에 있어도 동작하도록 소스를 명시한다.
+   이 프로젝트는 git 저장소 밖에 있어 자동 탐색이 동작하지 않으므로 소스를 명시한다.
    (누락되면 테마/베이스만 생성되고 유틸리티 클래스가 전부 빠진다) */
 @source "../app";
 @source "../components";
@@ -10,10 +10,11 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ------------------------------------------------------------------
-   토큰 — 따뜻한 뉴트럴 팔레트 + 상태색(정상/확인필요/만료)
+   원본 토큰 — Notion 계열의 따뜻한 뉴트럴 팔레트
    ------------------------------------------------------------------ */
 :root {
   --c-canvas: #ffffff;
+  --c-sidebar: #f7f7f5;
   --c-inset: #f7f6f3;
   --c-elevated: #ffffff;
 
@@ -24,30 +25,28 @@
   --c-line: rgba(55, 53, 47, 0.09);
   --c-line-2: rgba(55, 53, 47, 0.16);
   --c-hover: rgba(55, 53, 47, 0.055);
+  --c-active: rgba(55, 53, 47, 0.09);
 
   --c-accent: #2383e2;
   --c-accent-soft: rgba(35, 131, 226, 0.1);
-  --c-accent-line: rgba(35, 131, 226, 0.32);
-
-  --c-ok: #2f855a;
-  --c-ok-soft: rgba(47, 133, 90, 0.09);
-  --c-ok-line: rgba(47, 133, 90, 0.28);
-
-  --c-warn: #b7791f;
-  --c-warn-soft: rgba(183, 121, 31, 0.1);
-  --c-warn-line: rgba(183, 121, 31, 0.32);
-
   --c-danger: #d44c47;
   --c-danger-soft: rgba(212, 76, 71, 0.07);
   --c-danger-line: rgba(212, 76, 71, 0.3);
+  --c-ok: #2f855a;
+  --c-ok-soft: rgba(47, 133, 90, 0.09);
+  --c-ok-line: rgba(47, 133, 90, 0.28);
+  --c-warn: #b7791f;
+  --c-warn-soft: rgba(183, 121, 31, 0.1);
+  --c-warn-line: rgba(183, 121, 31, 0.32);
 
   --c-code: #c7254e;
 }
 
 [data-theme="dark"] {
   --c-canvas: #191919;
+  --c-sidebar: #202020;
   --c-inset: #232323;
-  --c-elevated: #212121;
+  --c-elevated: #252525;
 
   --c-ink: #d4d4d4;
   --c-ink-2: rgba(255, 255, 255, 0.56);
@@ -56,22 +55,19 @@
   --c-line: rgba(255, 255, 255, 0.094);
   --c-line-2: rgba(255, 255, 255, 0.16);
   --c-hover: rgba(255, 255, 255, 0.055);
+  --c-active: rgba(255, 255, 255, 0.09);
 
   --c-accent: #529cca;
   --c-accent-soft: rgba(82, 156, 202, 0.14);
-  --c-accent-line: rgba(82, 156, 202, 0.36);
-
-  --c-ok: #6bbd8b;
-  --c-ok-soft: rgba(107, 189, 139, 0.11);
-  --c-ok-line: rgba(107, 189, 139, 0.32);
-
-  --c-warn: #e0b050;
-  --c-warn-soft: rgba(224, 176, 80, 0.12);
-  --c-warn-line: rgba(224, 176, 80, 0.34);
-
   --c-danger: #ff7369;
   --c-danger-soft: rgba(255, 115, 105, 0.09);
   --c-danger-line: rgba(255, 115, 105, 0.32);
+  --c-ok: #6bbd8b;
+  --c-ok-soft: rgba(107, 189, 139, 0.11);
+  --c-ok-line: rgba(107, 189, 139, 0.32);
+  --c-warn: #e0b050;
+  --c-warn-soft: rgba(224, 176, 80, 0.12);
+  --c-warn-line: rgba(224, 176, 80, 0.34);
 
   --c-code: #eb5757;
 }
@@ -81,6 +77,7 @@
    ------------------------------------------------------------------ */
 @theme inline {
   --color-canvas: var(--c-canvas);
+  --color-sidebar: var(--c-sidebar);
   --color-inset: var(--c-inset);
   --color-elevated: var(--c-elevated);
 
@@ -91,23 +88,19 @@
   --color-line: var(--c-line);
   --color-line-2: var(--c-line-2);
   --color-hover: var(--c-hover);
+  --color-active: var(--c-active);
 
   --color-accent: var(--c-accent);
   --color-accent-soft: var(--c-accent-soft);
-  --color-accent-line: var(--c-accent-line);
-
-  --color-ok: var(--c-ok);
-  --color-ok-soft: var(--c-ok-soft);
-  --color-ok-line: var(--c-ok-line);
-
-  --color-warn: var(--c-warn);
-  --color-warn-soft: var(--c-warn-soft);
-  --color-warn-line: var(--c-warn-line);
-
   --color-danger: var(--c-danger);
   --color-danger-soft: var(--c-danger-soft);
   --color-danger-line: var(--c-danger-line);
-
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-ok-line: var(--c-ok-line);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-warn-line: var(--c-warn-line);
   --color-code: var(--c-code);
 
   --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -117,19 +110,21 @@
   --font-mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  /* 본문 최대 폭 — 모든 섹션이 같은 폭을 공유한다 */
-  --container-measure: 62rem;
+  /* 본문 최대 폭 — 스레드·입력창·빈 화면이 같은 폭을 공유한다 */
+  --container-measure: 46rem;
 
   --shadow-card: 0 1px 2px rgba(15, 15, 15, 0.06),
     0 2px 4px rgba(15, 15, 15, 0.04);
+  --shadow-pop: 0 4px 12px rgba(15, 15, 15, 0.06),
+    0 16px 48px rgba(15, 15, 15, 0.12);
 
   --animate-rise: rise 320ms cubic-bezier(0.2, 0, 0, 1) both;
-  --animate-pulse-soft: pulse-soft 1.4s ease-in-out infinite;
+  --animate-blink: blink 1.3s ease-in-out infinite;
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
@@ -137,12 +132,13 @@
     }
   }
 
-  @keyframes pulse-soft {
+  @keyframes blink {
     0%,
+    70%,
     100% {
-      opacity: 0.35;
+      opacity: 0.25;
     }
-    50% {
+    35% {
       opacity: 1;
     }
   }
@@ -169,9 +165,10 @@
   }
 
   ::selection {
-    background: var(--c-accent-soft);
+    background: rgba(35, 131, 226, 0.2);
   }
 
+  /* 스크롤바 — Notion 처럼 존재감 없이 */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -199,5 +196,28 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* ------------------------------------------------------------------
+   유틸리티로 표현하기 번거로운 소수의 규칙만 컴포넌트 레이어로
+   ------------------------------------------------------------------ */
+@layer components {
+  /* 모델 응답 본문 안의 인라인 코드 */
+  .prose-reply code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--c-inset);
+    border: 1px solid var(--c-line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--c-code);
+  }
+
+  /* 목록 줄의 행갈이 들여쓰기 */
+  .line-bullet {
+    display: block;
+    padding-left: 14px;
+    text-indent: -14px;
   }
 }
