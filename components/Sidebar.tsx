@@ -112,7 +112,7 @@ export default function Sidebar({
           <span className="shrink-0 text-ink-3">
             <IconBook />
           </span>
-          무엇을 할 수 있나요
+          질문 가이드
         </button>
       </nav>
 

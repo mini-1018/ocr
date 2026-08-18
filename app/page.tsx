@@ -197,7 +197,10 @@ export default function Page() {
   const toggleTheme = useCallback(() => {
     const next = !dark;
     setDark(next);
-    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+    document.documentElement.setAttribute(
+      "data-theme",
+      next ? "dark" : "light",
+    );
     try {
       localStorage.setItem("ocr.theme", next ? "dark" : "light");
     } catch {
@@ -317,15 +320,21 @@ export default function Page() {
     [],
   );
 
-  const patchTurn = useCallback((turnId: string, patch: (turn: Turn) => Turn) => {
-    setThreads((prev) =>
-      prev.map((t) =>
-        t.turns.some((x) => x.id === turnId)
-          ? { ...t, turns: t.turns.map((x) => (x.id === turnId ? patch(x) : x)) }
-          : t,
-      ),
-    );
-  }, []);
+  const patchTurn = useCallback(
+    (turnId: string, patch: (turn: Turn) => Turn) => {
+      setThreads((prev) =>
+        prev.map((t) =>
+          t.turns.some((x) => x.id === turnId)
+            ? {
+                ...t,
+                turns: t.turns.map((x) => (x.id === turnId ? patch(x) : x)),
+              }
+            : t,
+        ),
+      );
+    },
+    [],
+  );
 
   const appendAssistant = useCallback(
     (threadId: string, text: string, error = false) => {
@@ -353,7 +362,8 @@ export default function Page() {
             sql: record.meta.sql,
           }
         : undefined,
-      nameplate: record.payload?.kind === "nameplate" ? record.payload : undefined,
+      nameplate:
+        record.payload?.kind === "nameplate" ? record.payload : undefined,
       pending: p
         ? {
             requestId: p.id,
@@ -376,7 +386,12 @@ export default function Page() {
       if (!message || busy) return;
 
       const threadId = activeId ?? newSessionId();
-      const userTurn: Turn = { id: uid(), role: "user", text: message, at: Date.now() };
+      const userTurn: Turn = {
+        id: uid(),
+        role: "user",
+        text: message,
+        at: Date.now(),
+      };
 
       setDraft("");
       setBusy(true);
@@ -416,7 +431,10 @@ export default function Page() {
 
   /* ---------------- 명판 분석 ---------------- */
   const analyze = useCallback(
-    async (run: (sessionId: string) => Promise<ChatRecord>, requestLabel: string) => {
+    async (
+      run: (sessionId: string) => Promise<ChatRecord>,
+      requestLabel: string,
+    ) => {
       if (analyzing) return;
       const threadId = activeId ?? newSessionId();
 
@@ -499,7 +517,7 @@ export default function Page() {
               `- 접수번호: ${r.receipt_no}`,
               `- 제품: ${turn.pending.productLabel}`,
               `- 상태: 접수 완료 (${r.status})`,
-              "기사 배정이 필요하면 \"이 접수 ○○○ 기사한테 배정해줘\" 라고 말씀해주세요.",
+              '기사 배정이 필요하면 "이 접수 ○○○ 기사한테 배정해줘" 라고 말씀해주세요.',
             ].join("\n"),
           );
         } else {
@@ -626,7 +644,11 @@ export default function Page() {
           >
             <span
               className={`size-1.5 shrink-0 rounded-full ${
-                status === "ok" ? "bg-ok" : status === "down" ? "bg-danger" : "bg-ink-3"
+                status === "ok"
+                  ? "bg-ok"
+                  : status === "down"
+                    ? "bg-danger"
+                    : "bg-ink-3"
               }`}
             />
             <span className="max-sm:hidden">
@@ -672,7 +694,7 @@ export default function Page() {
                   className="flex cursor-pointer items-center gap-2 rounded-md border border-line-2 px-4 py-2.5 text-[14.5px] font-medium text-ink-2 transition-colors hover:bg-hover hover:text-ink"
                 >
                   <IconBook size={15} />
-                  무엇을 할 수 있나요
+                  질문 가이드
                 </button>
               </div>
 
@@ -715,7 +737,9 @@ export default function Page() {
                           : "bg-ink text-canvas"
                       }`}
                     >
-                      {turn.role === "user" ? account.charAt(0).toUpperCase() : "A"}
+                      {turn.role === "user"
+                        ? account.charAt(0).toUpperCase()
+                        : "A"}
                     </span>
                     <span className="text-[13px] font-semibold">
                       {turn.role === "user" ? account : "Assistant"}
@@ -732,7 +756,9 @@ export default function Page() {
                         title="응답 처리 경로 · 소요 시간"
                       >
                         · {SOURCE_LABEL[turn.meta.source] ?? turn.meta.source}
-                        {turn.meta.templateName ? ` — ${turn.meta.templateName}` : ""}{" "}
+                        {turn.meta.templateName
+                          ? ` — ${turn.meta.templateName}`
+                          : ""}{" "}
                         · {(turn.meta.elapsedMs / 1000).toFixed(1)}s
                       </span>
                     )}
@@ -774,7 +800,9 @@ export default function Page() {
                           {turn.pending.serialNumber}
                         </dd>
                         <dt className="text-ink-3">고객</dt>
-                        <dd className="m-0">{turn.pending.customerName ?? "—"}</dd>
+                        <dd className="m-0">
+                          {turn.pending.customerName ?? "—"}
+                        </dd>
                         <dt className="text-ink-3">증상</dt>
                         <dd className="m-0">
                           {turn.pending.issueDescription}

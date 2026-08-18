@@ -19,9 +19,15 @@ type Group = {
 };
 
 const ROUTE_BADGE: Record<Group["route"], { label: string; tone: string }> = {
-  catalog: { label: "카탈로그 매칭", tone: "border-accent-line bg-accent-soft text-accent" },
+  catalog: {
+    label: "카탈로그 매칭",
+    tone: "border-accent-line bg-accent-soft text-accent",
+  },
   generated: { label: "SQL 생성", tone: "border-line-2 bg-inset text-ink-2" },
-  action: { label: "업무 실행", tone: "border-warn-line bg-warn-soft text-warn" },
+  action: {
+    label: "업무 실행",
+    tone: "border-warn-line bg-warn-soft text-warn",
+  },
   ocr: { label: "명판 분석", tone: "border-ok-line bg-ok-soft text-ok" },
 };
 
@@ -41,7 +47,8 @@ const GROUPS: Group[] = [
   },
   {
     title: "기사 · 배정",
-    summary: "기사별 담당 물량과 처리 실적을 보고, 접수 건에 기사를 배정합니다.",
+    summary:
+      "기사별 담당 물량과 처리 실적을 보고, 접수 건에 기사를 배정합니다.",
     route: "catalog",
     examples: [
       "기사별로 지금 몇 건씩 맡고 있어?",
@@ -52,7 +59,8 @@ const GROUPS: Group[] = [
   },
   {
     title: "부품 재고",
-    summary: "재주문이 필요한 부품과 모델별 호환 부품, 사용량·비용을 조회합니다.",
+    summary:
+      "재주문이 필요한 부품과 모델별 호환 부품, 사용량·비용을 조회합니다.",
     route: "catalog",
     examples: [
       "재고 부족한 부품 알려줘",
@@ -64,7 +72,8 @@ const GROUPS: Group[] = [
   },
   {
     title: "제품 · 고객",
-    summary: "시리얼·고객명으로 제품과 수리 이력을 찾고, 보증 만료 대상을 추립니다.",
+    summary:
+      "시리얼·고객명으로 제품과 수리 이력을 찾고, 보증 만료 대상을 추립니다.",
     route: "catalog",
     examples: [
       "DEMOA1230001 제품 정보 조회",
@@ -75,7 +84,8 @@ const GROUPS: Group[] = [
   },
   {
     title: "통계 · 비용",
-    summary: "증상 분포, 평균 처리 기간, 모델별 고장률, 유상 수리 매출을 집계합니다.",
+    summary:
+      "증상 분포, 평균 처리 기간, 모델별 고장률, 유상 수리 매출을 집계합니다.",
     route: "catalog",
     examples: [
       "증상별 접수 분포 알려줘",
@@ -185,11 +195,11 @@ export default function GuideModal({
         <header className="sticky top-0 z-10 flex items-start gap-3 rounded-t-lg border-b border-line bg-canvas px-6 py-4 max-sm:px-4">
           <div className="min-w-0 flex-1">
             <h2 className="font-serif text-[20px] font-bold tracking-[-0.01em]">
-              무엇을 할 수 있나요
+              질문 가이드
             </h2>
             <p className="mt-1 text-[13px] text-ink-2">
-              A/S 센터 상담원의 하루 업무를 대화로 처리합니다. 아래 질문을
-              누르면 바로 전송됩니다.
+              A/S 상담원의 업무를 대화로 처리합니다. 아래 질문을 누르면 바로
+              전송됩니다.
             </p>
           </div>
           <button
@@ -207,7 +217,9 @@ export default function GuideModal({
           <div className="mb-5 rounded-lg border border-line bg-inset px-4 py-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <IconScan size={14} className="text-accent" />
-              <h3 className="text-[14.5px] font-semibold">명판 분석으로 시작</h3>
+              <h3 className="text-[14.5px] font-semibold">
+                명판 분석으로 시작
+              </h3>
               <span className="rounded-sm border border-ok-line bg-ok-soft px-1.5 py-px text-[10.5px] font-medium text-ok">
                 명판 분석
               </span>
@@ -215,8 +227,9 @@ export default function GuideModal({
             <p className="mt-1.5 text-[13px] text-ink-2">
               제품 명판 사진에서 모델·시리얼을 읽고 고객·보증 정보까지 자동으로
               찾아 카드로 보여줍니다. 인식 신뢰도가 낮은 값은 표시되고, 잘못
-              읽었을 가능성이 있는 시리얼은 임의로 고치지 않고 후보를 제시합니다.
-              분석 후에는 <b className="font-semibold text-ink">&ldquo;이 제품&rdquo;</b>{" "}
+              읽었을 가능성이 있는 시리얼은 임의로 고치지 않고 후보를
+              제시합니다. 분석 후에는{" "}
+              <b className="font-semibold text-ink">&ldquo;이 제품&rdquo;</b>{" "}
               이라고만 해도 그 제품을 가리킵니다.
             </p>
             <button
@@ -246,8 +259,8 @@ export default function GuideModal({
                   카탈로그 매칭
                 </dt>
                 <dd className="m-0 min-w-0 flex-1 text-ink-2">
-                  자주 쓰는 질문 34종은 미리 검수해 둔 SQL 을 재사용합니다. 매번
-                  새로 만들지 않아 더 빠르고 결과가 일정합니다.
+                  자주 쓰는 질문은 미리 검수해 둔 SQL 을 재사용합니다. 매번 새로
+                  만들지 않아 더 빠르고 결과가 일정합니다.
                 </dd>
               </div>
               <div className="flex flex-wrap items-baseline gap-2">
@@ -256,7 +269,8 @@ export default function GuideModal({
                 </dt>
                 <dd className="m-0 min-w-0 flex-1 text-ink-2">
                   준비된 질문에 없으면 그 자리에서 SQL 을 만듭니다. 조회 전용
-                  검사를 통과해야 실행되고, 실패하면 스스로 고쳐 다시 시도합니다.
+                  검사를 통과해야 실행되고, 실패하면 스스로 고쳐 다시
+                  시도합니다.
                 </dd>
               </div>
               <div className="flex flex-wrap items-baseline gap-2">
@@ -270,8 +284,8 @@ export default function GuideModal({
               </div>
             </dl>
             <p className="mt-2.5 border-t border-line pt-2 text-[12.5px] text-ink-3">
-              답변 아래 <b className="font-semibold">SQL 보기</b> 를 누르면 실제로
-              실행된 쿼리를 확인할 수 있고, 왼쪽{" "}
+              답변 아래 <b className="font-semibold">SQL 보기</b> 를 누르면
+              실제로 실행된 쿼리를 확인할 수 있고, 왼쪽{" "}
               <b className="font-semibold">데이터베이스 보기</b> 에서는 조회
               대상 테이블 구조를 볼 수 있습니다.
             </p>
