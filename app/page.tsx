@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AuthScreen from "@/components/AuthScreen";
 import Composer from "@/components/Composer";
+import GuideModal from "@/components/GuideModal";
 import NameplateCard from "@/components/NameplateCard";
 import NameplateModal from "@/components/NameplateModal";
 import RichText from "@/components/RichText";
@@ -10,6 +11,7 @@ import SchemaModal from "@/components/SchemaModal";
 import Sidebar from "@/components/Sidebar";
 import {
   IconArrowRight,
+  IconBook,
   IconCheck,
   IconClose,
   IconCopy,
@@ -111,6 +113,7 @@ export default function Page() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [schemaOpen, setSchemaOpen] = useState(false);
   const [nameplateOpen, setNameplateOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   //  'SQL 보기'가 열려 있는 턴 id 집합
   const [sqlOpen, setSqlOpen] = useState<Set<string>>(new Set());
   //  확인/취소 요청이 진행 중인 접수 id (버튼 중복 클릭 방지)
@@ -566,6 +569,10 @@ export default function Page() {
           setNameplateOpen(true);
           closeSidebarOnMobile();
         }}
+        onOpenGuide={() => {
+          setGuideOpen(true);
+          closeSidebarOnMobile();
+        }}
       />
 
       {!collapsed && (
@@ -577,6 +584,19 @@ export default function Page() {
       )}
 
       {schemaOpen && <SchemaModal onClose={() => setSchemaOpen(false)} />}
+      {guideOpen && (
+        <GuideModal
+          onClose={() => setGuideOpen(false)}
+          onPickExample={(text) => {
+            setGuideOpen(false);
+            send(text);
+          }}
+          onStartNameplate={() => {
+            setGuideOpen(false);
+            setNameplateOpen(true);
+          }}
+        />
+      )}
       {nameplateOpen && (
         <NameplateModal
           busy={analyzing}
@@ -637,14 +657,24 @@ export default function Page() {
                 확인 절차를 거쳐 검증된 API 로만 처리됩니다.
               </p>
 
-              <button
-                type="button"
-                onClick={() => setNameplateOpen(true)}
-                className="mb-8 flex cursor-pointer items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-[14.5px] font-medium text-canvas transition-opacity hover:opacity-85"
-              >
-                <IconScan size={15} />
-                명판 분석으로 시작하기
-              </button>
+              <div className="mb-8 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setNameplateOpen(true)}
+                  className="flex cursor-pointer items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-[14.5px] font-medium text-canvas transition-opacity hover:opacity-85"
+                >
+                  <IconScan size={15} />
+                  명판 분석으로 시작하기
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGuideOpen(true)}
+                  className="flex cursor-pointer items-center gap-2 rounded-md border border-line-2 px-4 py-2.5 text-[14.5px] font-medium text-ink-2 transition-colors hover:bg-hover hover:text-ink"
+                >
+                  <IconBook size={15} />
+                  무엇을 할 수 있나요
+                </button>
+              </div>
 
               <div className="mb-2 text-[11px] font-semibold tracking-[0.05em] text-ink-3 uppercase">
                 이렇게 물어보세요

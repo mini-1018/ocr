@@ -159,3 +159,10 @@ export const IconRefresh = ({ size = 16 }: P) => (
     <path d="M3 21v-5h5" />
   </svg>
 );
+
+export const IconBook = ({ size = 16 }: P) => (
+  <svg {...base(size)}>
+    <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 0 0 5H20" />
+    <path d="M6.5 19A2.5 2.5 0 0 0 4 21.5V4.5" />
+  </svg>
+);

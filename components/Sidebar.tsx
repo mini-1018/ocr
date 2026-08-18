@@ -3,6 +3,7 @@
 import type { Member } from "@/lib/api";
 import { groupOf, type Thread } from "@/lib/threads";
 import {
+  IconBook,
   IconDatabase,
   IconLogout,
   IconMessage,
@@ -25,6 +26,7 @@ export default function Sidebar({
   onSignOut,
   onOpenSchema,
   onOpenNameplate,
+  onOpenGuide,
 }: {
   collapsed: boolean;
   member: Member | null;
@@ -36,6 +38,7 @@ export default function Sidebar({
   onSignOut: () => void;
   onOpenSchema: () => void;
   onOpenNameplate: () => void;
+  onOpenGuide: () => void;
 }) {
   // 최신순 정렬 후 날짜 그룹으로 묶는다.
   const sorted = [...threads].sort((a, b) => b.updatedAt - a.updatedAt);
@@ -100,6 +103,16 @@ export default function Sidebar({
             <IconDatabase />
           </span>
           데이터베이스 보기
+        </button>
+        <button
+          type="button"
+          onClick={onOpenGuide}
+          className={`${NAV} cursor-pointer`}
+        >
+          <span className="shrink-0 text-ink-3">
+            <IconBook />
+          </span>
+          무엇을 할 수 있나요
         </button>
       </nav>
 
