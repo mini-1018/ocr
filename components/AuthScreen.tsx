@@ -43,10 +43,10 @@ export default function AuthScreen({ onDone }: { onDone: () => void }) {
     <div className="grid min-h-dvh place-items-center bg-canvas px-6 py-8">
       <div className="w-full max-w-[360px]">
         <h1 className="mb-1.5 font-serif text-[27px] font-bold tracking-[-0.015em]">
-          상품 재고·발주 관리 챗봇
+          A/S 센터 워크스페이스
         </h1>
         <p className="mb-[26px] text-[14px] text-ink-2">
-          상품 재고와 입출고 내역에 자연어로 질문하고, 발주까지 처리합니다.
+          명판 사진으로 제품을 식별하고, 접수·부품·기사 현황을 대화로 처리합니다.
         </p>
 
         {error && (
