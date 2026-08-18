@@ -46,7 +46,8 @@ export default function AuthScreen({ onDone }: { onDone: () => void }) {
           A/S 센터 워크스페이스
         </h1>
         <p className="mb-[26px] text-[14px] text-ink-2">
-          명판 사진으로 제품을 식별하고, 접수·부품·기사 현황을 대화로 처리합니다.
+          명판 사진으로 제품을 식별하고, 접수·부품·기사 현황을 대화로
+          처리합니다.
         </p>
 
         {error && (
@@ -103,9 +104,6 @@ export default function AuthScreen({ onDone }: { onDone: () => void }) {
             {busy ? "로그인 중…" : "로그인"}
           </button>
         </form>
-        <div className="mt-5 border-t border-line pt-[18px] text-center text-[13px] text-ink-3">
-          데모 계정 admin / asd159!@
-        </div>
       </div>
     </div>
   );
